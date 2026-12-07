@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الدعم الذكي — نظام خدمة العملاء الذكي</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-heading: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+      --font-label: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --background-50: .992 .006 95;
+      --background-100: .968 .012 95;
+      --background-200: .938 .016 95;
+      --background-300: .898 .02 95;
+      --background-400: .84 .022 95;
+      --foreground-300: .806 .01 150;
+      --foreground-400: .664 .012 150;
+      --foreground-500: .556 .014 150;
+      --foreground-600: .474 .016 150;
+      --foreground-700: .392 .016 150;
+      --foreground-800: .302 .014 150;
+      --foreground-900: .228 .012 150;
+      --foreground-950: .168 .01 150;
+      --primary-50: .976 .019 158;
+      --primary-100: .948 .038 158;
+      --primary-200: .9 .058 158;
+      --primary-300: .824 .078 158;
+      --primary-400: .706 .088 158;
+      --primary-500: .542 .096 158;
+      --primary-600: .468 .088 158;
+      --primary-700: .398 .074 158;
+      --primary-800: .322 .058 158;
+      --primary-900: .256 .046 158;
+      --accent-50: .982 .02 85;
+      --accent-100: .954 .046 85;
+      --accent-200: .912 .074 85;
+      --accent-300: .854 .1 85;
+      --accent-500: .716 .12 85;
+      --accent-700: .532 .096 82;
+      --accent-800: .432 .076 82;
+      --accent-900: .334 .058 82;
+      --secondary-50: .976 .012 150;
+      --secondary-100: .948 .022 150;
+      --secondary-200: .902 .03 150;
+      --secondary-500: .658 .046 150;
+      --secondary-600: .568 .048 150;
+      --secondary-800: .372 .036 150;
+      --secondary-900: .286 .028 150;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: oklch(var(--background-100));
+      color: oklch(var(--foreground-900));
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: var(--font-heading); }
+    button { font-family: var(--font-label); }
+
+    /* Custom OKLCH Palette Utilities */
+    .bg-background-50 { background-color: oklch(var(--background-50)); }
+    .bg-background-50\/95 { background-color: oklch(var(--background-50) / .95); }
+    .bg-background-100 { background-color: oklch(var(--background-100)); }
+    .bg-background-100\/40 { background-color: oklch(var(--background-100) / .4); }
+    .bg-background-100\/50 { background-color: oklch(var(--background-100) / .5); }
+    .bg-background-100\/60 { background-color: oklch(var(--background-100) / .6); }
+    .bg-background-100\/70 { background-color: oklch(var(--background-100) / .7); }
+    .bg-background-100\/80 { background-color: oklch(var(--background-100) / .8); }
+    .bg-background-200 { background-color: oklch(var(--background-200)); }
+    .bg-background-300 { background-color: oklch(var(--background-300)); }
+    .bg-foreground-400 { background-color: oklch(var(--foreground-400)); }
+    .bg-primary-50 { background-color: oklch(var(--primary-50)); }
+    .bg-primary-50\/70 { background-color: oklch(var(--primary-50) / .7); }
+    .bg-primary-100 { background-color: oklch(var(--primary-100)); }
+    .bg-primary-300 { background-color: oklch(var(--primary-300)); }
+    .bg-primary-400 { background-color: oklch(var(--primary-400)); }
+    .bg-primary-500 { background-color: oklch(var(--primary-500)); }
+    .bg-primary-600 { background-color: oklch(var(--primary-600)); }
+    .hover\:bg-primary-700:hover { background-color: oklch(var(--primary-700)); }
+    .hover\:bg-primary-100:hover { background-color: oklch(var(--primary-100)); }
+    .hover\:bg-primary-50:hover { background-color: oklch(var(--primary-50)); }
+    .hover\:bg-background-100:hover { background-color: oklch(var(--background-100)); }
+    .hover\:bg-background-100\/60:hover { background-color: oklch(var(--background-100) / .6); }
+
+    .bg-accent-50 { background-color: oklch(var(--accent-50)); }
+    .bg-accent-100 { background-color: oklch(var(--accent-100)); }
+    .bg-accent-500 { background-color: oklch(var(--accent-500)); }
+    .bg-secondary-50 { background-color: oklch(var(--secondary-50)); }
+    .bg-secondary-100 { background-color: oklch(var(--secondary-100)); }
+    .bg-secondary-500 { background-color: oklch(var(--secondary-500)); }
+    .bg-secondary-600 { background-color: oklch(var(--secondary-600)); }
+
+    .text-background-50 { color: oklch(var(--background-50)); }
+    .text-foreground-300 { color: oklch(var(--foreground-300)); }
+    .text-foreground-400 { color: oklch(var(--foreground-400)); }
+    .text-foreground-500 { color: oklch(var(--foreground-500)); }
+    .text-foreground-600 { color: oklch(var(--foreground-600)); }
+    .text-foreground-700 { color: oklch(var(--foreground-700)); }
+    .text-foreground-800 { color: oklch(var(--foreground-800)); }
+    .text-foreground-900 { color: oklch(var(--foreground-900)); }
+    .text-foreground-950 { color: oklch(var(--foreground-950)); }
+    .text-primary-600 { color: oklch(var(--primary-600)); }
+    .text-primary-700 { color: oklch(var(--primary-700)); }
+    .text-primary-800 { color: oklch(var(--primary-800)); }
+    .text-primary-900 { color: oklch(var(--primary-900)); }
+    .text-accent-700 { color: oklch(var(--accent-700)); }
+    .text-accent-800 { color: oklch(var(--accent-800)); }
+    .text-accent-900 { color: oklch(var(--accent-900)); }
+    .text-secondary-600 { color: oklch(var(--secondary-600)); }
+    .text-secondary-800 { color: oklch(var(--secondary-800)); }
+    .text-secondary-900 { color: oklch(var(--secondary-900)); }
+    .hover\:text-primary-700:hover { color: oklch(var(--primary-700)); }
+    .hover\:text-primary-800:hover { color: oklch(var(--primary-800)); }
+    .hover\:text-foreground-700:hover { color: oklch(var(--foreground-700)); }
+    .hover\:text-foreground-800:hover { color: oklch(var(--foreground-800)); }
+    .hover\:text-foreground-900:hover { color: oklch(var(--foreground-900)); }
+
+    .border-background-50 { border-color: oklch(var(--background-50)); }
+    .border-background-200 { border-color: oklch(var(--background-200)); }
+    .border-background-300 { border-color: oklch(var(--background-300)); }
+    .border-primary-100 { border-color: oklch(var(--primary-100)); }
+    .border-primary-200 { border-color: oklch(var(--primary-200)); }
+    .border-primary-300 { border-color: oklch(var(--primary-300)); }
+    .border-accent-200 { border-color: oklch(var(--accent-200)); }
+    .border-accent-300 { border-color: oklch(var(--accent-300)); }
+    .border-secondary-200 { border-color: oklch(var(--secondary-200)); }
+    .hover\:border-primary-200:hover { border-color: oklch(var(--primary-200)); }
+    .hover\:border-primary-300:hover { border-color: oklch(var(--primary-300)); }
+    .hover\:border-background-300:hover { border-color: oklch(var(--background-300)); }
+    .hover\:border-foreground-300:hover { border-color: oklch(var(--foreground-300)); }
+    .focus\:border-primary-400:focus { border-color: oklch(var(--primary-400)); }
+    .focus\:bg-background-50:focus { background-color: oklch(var(--background-50)); }
+
+    @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in-up { animation: .28s ease-out both fadeInUp; }
+    @keyframes typingDot { 0%, 60%, to { opacity: .4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+    .typing-dot { animation: 1.2s ease-in-out infinite typingDot; }
+    .typing-dot:nth-child(2) { animation-delay: .15s; }
+    .typing-dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes toastIn { 0% { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-toast-in { animation: .24s ease-out both toastIn; }
+  </style>
+</head>
+<body class="min-h-screen bg-background-100 text-foreground-900">
+  <div id="app"></div>
+
+  <script>
+    const INITIAL_SETTINGS = {
+      autoReply: true,
+      handoff: true,
+      replyStyle: 'friendly',
+      storeName: 'متجر الأناقة',
+      workHours: 'الأحد – الخميس، ٩ صباحًا إلى ٦ مساءً',
+      description: 'متجر إلكتروني للملابس والإكسسوارات مع توصيل لجميع مناطق المملكة.',
+      welcome: 'أهلًا بكم، كيف أقدر أساعدك اليوم؟',
+      shippingPolicy: 'الشحن مجاني للطلبات فوق ٣٠٠ ريال، ومدة التوصيل من ١ إلى ٥ أيام عمل حسب المنطقة.',
+      returnPolicy: 'الاسترجاع خلال ١٤ يومًا من الاستلام مع الحفاظ على حالة المنتج والتغليف الأصلي.'
+    };
+
+    const INITIAL_TICKETS = [
+      { id: 'T-1042', title: 'تأخر الشحنة الرياض', customer: 'سارة العتيبي', channel: 'واتساب', priority: 'high', updated: 'قبل ١٢ دقيقة', summary: 'العميلة تنتظر طلبها رقم 321809 منذ ٤ أيام وتطلب تحديث الشحنة، وقد تم إشعارها بأن الشحنة في مركز الفرز بالرياض.', status: 'open', replies: [] },
+      { id: 'T-1041', title: 'استرجاع منتج غير مطابق', customer: 'فهد الشمري', channel: 'الموقع', priority: 'medium', updated: 'قبل ٤٠ دقيقة', summary: 'المنتج المستلم بمقاس مختلف عن الطلب الأصلي. العميل يطلب استبدال المقاس دون تحمله رسوم الشحن، وتم توضيح سياسة الإرجاع خلال ١٤ يومًا.', status: 'progress', replies: ['تم إرسال نموذج الاسترجاع وسيصل رابط الشحن العكسي خلال ساعة.'] },
+Use code with caution.
+{ id: 'T-1039', title: 'استفسار عن طرق الدفع', customer: 'منال القحطاني', channel: 'الموقع', priority: 'low', updated: 'قبل ساعتين', summary: 'استفسار حول إمكانية الدفع عند الاستلام ورسومه، وتم توضيح توفر الخدمة خارج الرياض والفرق في الرسوم.', status: 'pending', replies: [] },
+{ id: 'T-1038', title: 'تغيير عنوان التوصيل', customer: 'عبدالله الحربي', channel: 'الموقع', priority: 'medium', updated: 'قبل ٤ ساعات', summary: 'العميل يريد تحويل الشحنة إلى مدينة أخرى. تم التحقق: الشحنة لم تخرج من مركز الفرز، وأمكن تعديل العنوان بعد تأكيد الهوية.', status: 'progress', replies: ['تم تعديل العنوان إلى الدمام بعد التحقق من رقم الجوال.'] },
+{ id: 'T-1036', title: 'فاتورة ضريبية للطلب', customer: 'ريم الدوسري', channel: 'واتساب', priority: 'low', updated: 'أمس 12:40 م', summary: 'العميلة تطلب فاتورة ضريبية باسم الشركة مع الرقم الضريبي، وتم رفع الطلب لقسم المحاسبة لإصدارها.', status: 'open', replies: [] },
+{ id: 'T-1035', title: 'مشكلة في كود الخصم', customer: 'خالد المطيري', channel: 'الموقع', priority: 'medium', updated: 'أمس 11:20 ص', summary: 'كود الخصم لم يعمل عند إتمام الطلب. تم إصدار كود بديل بقيمة ١٥٪ وتم استخدامه بنجاح وإغلاق التذكرة.', status: 'closed', replies: ['تم إصدار كود بديل ANQ15 واستخدامه بنجاح.'] }
+];
+const QUICK_FAQS = ['سياسة الشحن', 'طريقة الاسترجاع', 'حالات الدفع', 'مواعيد العمل'];
+const WELCOME_BOT_MSG = 'أهلًا بكم! أنا مساعد متجر الأناقة الذكي. اسألني عن الشحن، الاسترجاع، حالات الدفع، أو أي شيء تحتاجه وتسعدني مساعدتك.';
+const ROLES = [
+{ value: 'manager', label: 'مدير', icon: 'ri-shield-user-line', access: 'الشات · التذاكر · الإدارة', tabs: ['chat', 'admin', 'tickets'] },
+{ value: 'agent', label: 'موظف دعم', icon: 'ri-customer-service-2-line', access: 'الشات · التذاكر', tabs: ['chat', 'tickets'] },
+{ value: 'customer', label: 'عميل', icon: 'ri-user-3-line', access: 'الشات فقط', tabs: ['chat'] }
+];
+const STATUS_META = {
+open: { label: 'مفتوحة', chip: 'bg-accent-100 text-accent-900 border-accent-200', dot: 'bg-accent-500' },
+progress: { label: 'قيد المعالجة', chip: 'bg-primary-100 text-primary-800 border-primary-200', dot: 'bg-primary-500' },
+pending: { label: 'معلقة', chip: 'bg-secondary-100 text-secondary-900 border-secondary-200', dot: 'bg-secondary-500' },
+closed: { label: 'مغلقة', chip: 'bg-background-200 text-foreground-600 border-background-300', dot: 'bg-foreground-400' }
+};
+const PRIORITY_LABELS = { high: 'عالية', medium: 'متوسطة', low: 'منخفضة' };
+const BOT_RULES = [
+{
+id: 'human',
+keys: ['موظف','موظفة','موظفين','بشري','بشر','مشرف','مسؤول','مسئول','تحويل','حولني','احول','اكلم','أكلم','اتكلم','أتكلم','كلمني','حد من الفريق','شخص حقيقي','خدمة العملاء','الدعم البشري','شات بشري','human','agent','support'],
+suggestions: ['إرسال رقم الطلب', 'سياسة الشحن', 'مواعيد العمل'],
+escalate: true
+},
+{
+id: 'shipping',
+keys: ['شحن','شحنة','شحنتي','الشحنة','شحنات','توصيل','دليفري','دلفري','يوصل','توصل','هيوصل','وصل','وصلت','مجاش','ماجاش','متأخر','اتأخر','تأخير','تتبع','تراك','tracking','رقم التتبع','طلبي','طلبيتي','الطلب','اوردر','أوردر','فين طلبي','وين طلبي','متى يوصل','تسليم','موعد التسليم','طرد','delivery','order','shipment','shipping'],
+suggestions: ['تأكيد موعد التسليم', 'رسوم الشحن', 'تحويل لموظف']
+},
+{
+id: 'returns',
+keys: ['استرجاع','ارجاع','إرجاع','رجع','أرجع','ارجع','ترجع','مرتجع','استبدال','استبدل','أستبدل','بدل','أبدل','بديل','مقاس','قياس','سايز','size','مختلف','غلط','عيب','مكسور','خربان','فلوسي','استرد','استرداد','refund','return','exchange'],
+suggestions: ['إنشاء طلب استرجاع', 'سياسة الاسترجاع', 'تحويل لموظف']
+},
+{
+id: 'payment',
+keys: ['دفع','أدفع','ادفع','الدفع','دفعات','مدى','فيزا','ماستر','ماستركارد','كارت','بطاقة','البطاقة','الاستلام','استلام','كاش','نقد','نقدي','سداد','تحويل بنكي','محفظة','المحفظة','ابل باي','آبل باي','apple pay','stc pay','تابي','تمارا','فلوس','طرق الدفع','طريقة الدفع','حالات الدفع','وسيلة الدفع','الدفع عند الاستلام','payment','pay','visa','mastercard'],
+reply: 'طرق الدفع المتاحة: مدى، البطاقات البنكية، Apple Pay، والدفع عند الاستلام. الدفع عند الاستلام متاح خارج الرياض برسوم ١٥ ريالًا، ولداخل الرياض متاح عبر مدى أو البطاقة البنكية.',
+suggestions: ['رسوم الدفع عند الاستلام', 'طرق الشحن', 'تحويل لموظف']
+},
+{
+id: 'discount',
+keys: ['خصم','خصومات','كود','كوبون','كوبونات','عرض','عروض','العروض','تخفيض','تخفيضات','برومو','بروموكود','كود خصم','offer','discount','promo','coupon','code'],
+reply: 'أكواد الخصم تُفعّل في صفحة إتمام الطلب قبل الدفع. إذا لم يعمل الكود معك، أرسل لي الكود وسأتحقق من صلاحيته أو أصدر لك كودًا بديلًا مباشرة.',
+suggestions: ['إرسال الكود', 'العروض الحالية', 'تحويل لموظف']
+},
+{
+id: 'hours',
+keys: ['مواعيد','ميعاد العمل','دوام','الدوام','ساعات','ساعات العمل','وقت العمل','أوقات العمل','اوقات العمل','متى تفتحون','امتى تفتحون','متى تقفلون','مفتوح','فاتحين','شغالين','hours','opening hours','open'],
+suggestions: ['تحويل لموظف', 'سياسة الشحن', 'طرق الدفع']
+},
+{
+id: 'invoice',
+keys: ['فاتورة','فاتوره','الفاتورة','ضريبي','ضريبية','الضريبة','الرقم الضريبي','سجل تجاري','ايصال','إيصال','invoice','receipt','vat'],
+reply: 'نستطيع إصدار فاتورة ضريبية باسم الشركة مع الرقم الضريبي. أرسل لي رقم الطلب والاسم الضريبي وسأحوّل الطلب لقسم المحاسبة، ويصلك الملف على بريدك خلال ١٥ دقيقة.',
+suggestions: ['إرسال رقم الطلب', 'تحويل لموظف', 'مواعيد العمل']
+},
+{
+id: 'address',
+keys: ['عنوان','العنوان','عنواني','اغير العنوان','تعديل','تغيير','مدينة','الدمام','جدة','الرياض','مكة','مكان التوصيل','address'],
+reply: 'يمكن تعديل عنوان التوصيل ما لم تخرج الشحنة من مركز الفرز. أرسل لي رقم الطلب والعنوان الجديد وسأراجع الحالة فورًا وأؤكد التعديل.',
+suggestions: ['إرسال رقم الطلب', 'سياسة الشحن', 'تحويل لموظف']
+},
+{
+id: 'greeting',
+keys: ['مرحبا','مرحبًا','السلام عليكم','سلام','هلا','أهلا','اهلا','أهلين','هاي','هلو','صباح الخير','مساء الخير','ازيك','hello','hi','hey'],
+suggestions: ['سياسة الشحن', 'طريقة الاسترجاع', 'حالات الدفع', 'مواعيد العمل']
+},
+{
+id: 'thanks',
+keys: ['شكرا','شكرًا','مشكور','يعطيك','تسلم','متشكر','شكرا جزيلا','thanks','thank you'],
+reply: 'شكرًا لك على كلامك اللطيف! سعيد بخدمتك في أي وقت، ويمكنك مراسلتي مرة أخرى متى احتجت مساعدة.',
+suggestions: ['استفسار آخر', 'مواعيد العمل']
+}
+];
+const state = {
+role: 'manager',
+activeTab: 'chat',
+settings: { ...INITIAL_SETTINGS },
+draftSettings: { ...INITIAL_SETTINGS },
+tickets: JSON.parse(JSON.stringify(INITIAL_TICKETS)),
+selectedTicketId: 'T-1042',
+ticketFilter: 'all',
+conversations: [
+{
+id: 'c1',
+name: 'تجربة مباشرة',
+messages: [{ id: 'c1-m1', role: 'bot', text: WELCOME_BOT_MSG, time: '10:24', suggestions: QUICK_FAQS }]
+},
+{
+id: 'c2',
+name: 'سارة العتيبي',
+messages: [
+{ id: 'c2-m1', role: 'user', text: 'طلبي رقم 321809 متأخر ٣ أيام، متى يوصل؟', time: '10:58' },
+{ id: 'c2-m2', role: 'bot', text: 'أعتذر عن التأخير يا سارة. طلبك في مركز الفرز بالرياض وسيتم تسليمه خلال ٢٤ ساعة، وسأرسل لك رقم تتبع محدّث على نفس المحادثة.', time: '10:59', suggestions: ['تأكيد موعد التسليم', 'تحويل لموظف', 'سياسة الشحن'] },
+{ id: 'c2-m3', role: 'user', text: 'طيب أنا خارج الرياض، وين أوصل؟', time: '11:02' }
+]
+},
+{
+id: 'c3',
+name: 'فهد الشمري',
+messages: [
+{ id: 'c3-m1', role: 'user', text: 'المنتج وصل بمقاس مختلف، أبغى أرجعه', time: '10:46' },
+{ id: 'c3-m2', role: 'bot', text: 'نعتذر منك. الاسترجاع متاح خلال ١٤ يومًا من الاستلام مع الحفاظ على حالة المنتج والتغليف. أسعدك بإنشاء طلب استرجاع الآن؟', time: '10:47', suggestions: ['إنشاء طلب استرجاع', 'سياسة الاسترجاع', 'تحويل لموظف'] }
+]
+},
+{
+id: 'c4',
+name: 'منال القحطاني',
+messages: [
+{ id: 'c4-m1', role: 'user', text: 'هل الدفع عند الاستلام متاح؟', time: '09:29' },
+{ id: 'c4-m2', role: 'bot', text: 'نعم، الدفع عند الاستلام متاح للطلبات خارج الرياض، ولداخل الرياض متاح عبر مدى أو البطاقات البنكية أو المحافظ الرقمية. هل ترغبين بمعرفة رسوم الدفع عند الاستلام؟', time: '09:30', suggestions: ['رسوم الدفع عند الاستلام', 'طرق الدفع', 'مواعيد العمل'] }
+]
+},
+{
+id: 'c5',
+name: 'عبدالله الحربي',
+messages: [
+{ id: 'c5-m1', role: 'user', text: 'أبغى أغير عنوان التوصيل بعد ما شحنتوا الطلب', time: '20:11' },
+{ id: 'c5-m2', role: 'bot', text: 'يمكن تعديل العنوان إذا لم تخرج الشحنة من مركز الفرز بعد. أرسل لي رقم الطلب سأراجع الحالة فورًا، وإذا خرجت الشحنة سأحوّلك لموظف يتابع مع شركة الشحن.', time: '20:12', suggestions: ['إرسال رقم الطلب', 'تحويل لموظف', 'سياسة الشحن'] }
+]
+}
+],
+activeConvId: 'c1',
+chatInput: '',
+isTyping: false,
+escalatedConvs: new Set(),
+toast: null,
+lastSavedTime: null
+};
+function getTimeNow() {
+const d = new Date();
+return ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')};
+}
+function normalizeAr(str) {
+return str.toLowerCase()
+.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+.replace(/[أإآٱ]/g, 'ا')
+.replace(/ى/g, 'ي')
+.replace(/ة/g, 'ه')
+.replace(/ؤ/g, 'و')
+.replace(/ئ/g, 'ي')
+.replace(/[^\p{L}\p{N}]+/gu, ' ')
+.replace(/\s+/g, ' ')
+.trim();
+}
+function generateBotReply(input) {
+const norm = normalizeAr(input);
+const s = state.settings;
+let matched = null;
+for (const rule of BOT_RULES) {
+if (rule.keys.some(k => norm.includes(normalizeAr(k)))) {
+matched = rule;
+break;
+}
+}
+if (matched) {
+let text = matched.reply || '';
+if (matched.id === 'human') {
+text = تمام، سأحوّل محادثتك الآن إلى فريق الدعم البشري في ${s.storeName}. ساعات العمل: ${s.workHours}، ومتوسط الرد داخل ساعات العمل ٤ دقائق. تم إنشاء تذكرة تلقائيًا وستصلك رسالة عند الرد.;
+} else if (matched.id === 'hours') {
+text = ساعات العمل في ${s.storeName}: ${s.workHours}. المساعد الذكي يرد على مدار الساعة، وفريق الدعم البشري يرد داخل ساعات العمل.;
+} else if (matched.id === 'shipping') {
+text = ${s.shippingPolicy} ولو طلبك متأخر أرسل لي رقم الطلب وسأراجع حالة الشحنة فورًا.;
+} else if (matched.id === 'returns') {
+text = ${s.returnPolicy} أستطيع إنشاء طلب استرجاع أو استبدال مقاس الآن، ويصلك رابط الشحن العكسي خلال ساعة.;
+} else if (matched.id === 'greeting') {
+text = أهلًا وسهلًا بك في ${s.storeName}! ${s.welcome};
+}
+return { text, suggestions: matched.suggestions, escalate: !!matched.escalate };
+}
+if (/[\d\u0660-\u0669]{4,}/.test(norm)) {
+return {
+text: 'استلمت رقم الطلب، شكرًا لك. سأتحقق من حالة الشحنة الآن وأرسل لك تحديث التتبع على نفس المحادثة خلال لحظات. هل تحتاج أيضًا مساعدة في الشحن أو الاسترجاع أو الدفع؟',
+suggestions: ['موعد التسليم', 'سياسة الاسترجاع', 'تحويل لموظف']
+};
+}
+return {
+text: 'ممكن توضح لي سؤالك أكثر؟ أقدر أساعدك في الشحن والتوصيل، الاسترجاع والاستبدال، طرق الدفع، الخصومات، الفواتير، أو حالة طلبك. اكتب سؤالك بالعامية عادي وسأفهمه، ولو تحب أحوّلك لموظف بشري قولي.',
+suggestions: ['فين طلبي', 'عايز أرجّع منتج', 'طرق الدفع', 'تحويل لموظف']
+};
+}
+function showToast(msg, tone = 'success') {
+state.toast = { msg, tone };
+render();
+clearTimeout(window._toastTimer);
+window._toastTimer = setTimeout(() => { state.toast = null; render(); }, 3200);
+}
+function handleSendMessage(textOverride) {
+const text = (textOverride !== undefined ? textOverride : state.chatInput).trim();
+if (!text || state.isTyping) return;
+const conv = state.conversations.find(c => c.id === state.activeConvId) || state.conversations[0];
+conv.messages.push({ id: u-${Date.now()}, role: 'user', text, time: getTimeNow() });
+if (textOverride === undefined) state.chatInput = '';
+state.isTyping = true;
+render();
+setTimeout(() => {
+const res = generateBotReply(text);
+let replyText = res.text;
+if (res.escalate && state.settings.handoff && !state.escalatedConvs.has(conv.id)) {
+state.escalatedConvs.add(conv.id);
+const nextNum = 1043 + state.tickets.length - INITIAL_TICKETS.length;
+const newId = T-${nextNum};
+state.tickets.unshift({
+id: newId,
+title: تحويل لموظف: ${text.slice(0, 36)},
+customer: conv.name === 'تجربة مباشرة' ? 'زائر الموقع' : conv.name,
+channel: 'الموقع',
+priority: 'high',
+updated: 'الآن',
+summary: conv.messages.slice(-3).map(m => m.text).join(' • '),
+status: 'open',
+replies: []
+});
+state.selectedTicketId = newId;
+replyText +=  (رقم التذكرة: ${newId});
+showToast(تم إنشاء تذكرة جديدة برقم ${newId});
+}
+conv.messages.push({ id: b-${Date.now()}, role: 'bot', text: replyText, time: getTimeNow(), suggestions: res.suggestions });
+state.isTyping = false;
+render();
+}, 650);
+}
+function escapeHtml(str) {
+return String(str)
+.replace(/&/g, '&')
+.replace(/</g, '<')
+.replace(/>/g, '>')
+.replace(/"/g, '"');
+}
+function render() {
+const currentRole = ROLES.find(r => r.value === state.role) || ROLES[0];
+if (!currentRole.tabs.includes(state.activeTab)) {
+state.activeTab = currentRole.tabs[0];
+}
+const openTicketsCount = state.tickets.filter(t => t.status !== 'closed').length;
+let tabContent = '';
+if (state.activeTab === 'chat') {
+const conv = state.conversations.find(c => c.id === state.activeConvId) || state.conversations[0];
+const lastBot = [...conv.messages].reverse().find(m => m.role === 'bot');
+const suggestions = (lastBot && lastBot.suggestions) ? lastBot.suggestions : QUICK_FAQS;
+const msgsHtml = conv.messages.map(m => {
+if (m.role === 'agent') {
+return  <div class="animate-fade-in-up flex items-start gap-2"> <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary-600 text-background-50"> <i class="ri-customer-service-2-line text-sm"></i> </div> <div class="max-w-[85%] sm:max-w-[72%]"> <span class="mb-1 block text-[11px] font-medium text-secondary-800">فريق الدعم</span> <div class="rounded-lg rounded-ss-sm border border-secondary-200 bg-secondary-50 px-3.5 py-2.5 text-sm leading-7 text-foreground-900">${escapeHtml(m.text)}</div> <span class="mt-1 block text-[11px] text-foreground-400">${escapeHtml(m.time)}</span> </div> </div>;
+}
+if (m.role === 'bot') {
+return  <div class="animate-fade-in-up flex items-start gap-2"> <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-background-50"> <i class="ri-robot-2-line text-sm"></i> </div> <div class="max-w-[85%] sm:max-w-[72%]"> <div class="rounded-lg rounded-ss-sm border border-background-200 bg-background-50 px-3.5 py-2.5 text-sm leading-7 text-foreground-800">${escapeHtml(m.text)}</div> <span class="mt-1 block text-[11px] text-foreground-400">${escapeHtml(m.time)}</span> </div> </div>;
+}
+return  <div class="animate-fade-in-up flex justify-end"> <div class="max-w-[85%] sm:max-w-[72%]"> <div class="rounded-lg rounded-se-sm bg-primary-600 px-3.5 py-2.5 text-sm leading-7 text-background-50">${escapeHtml(m.text)}</div> <span class="mt-1 block text-end text-[11px] text-foreground-400">${escapeHtml(m.time)}</span> </div> </div>;
+}).join('');
+const typingHtml = state.isTyping ?  <div class="flex items-start gap-2"> <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-600 text-background-50"> <i class="ri-robot-2-line text-sm"></i> </div> <div class="flex items-center gap-1.5 rounded-lg rounded-ss-sm border border-background-200 bg-background-50 px-4 py-3"> <span class="typing-dot h-1.5 w-1.5 rounded-full bg-foreground-400"></span> <span class="typing-dot h-1.5 w-1.5 rounded-full bg-foreground-400"></span> <span class="typing-dot h-1.5 w-1.5 rounded-full bg-foreground-400"></span> </div> </div> : '';
+tabContent = `
+
+
+
+مساعد ذكي
+متصل الآن · يرد خلال أقل من ثانية
+
+محادثة جديدة
+
+
+
+
+اليوم، ٦ ديسمبر
+
+${msgsHtml}
+${typingHtml}
+
+
+أسئلة شائعة:
+${suggestions.slice(0, 4).map(s => <button type="button" data-faq="${escapeHtml(s)}" ${state.isTyping ? 'disabled' : ''} class="faq-btn cursor-pointer whitespace-nowrap rounded-full border border-background-300 bg-background-100/70 px-3 py-1.5 text-[11px] text-foreground-700 transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-800 disabled:cursor-not-allowed disabled:opacity-50">${escapeHtml(s)}</button>).join('')}
+
+
+
+<button type="button" id="btn-send-chat" ${state.isTyping || !state.chatInput.trim() ? 'disabled' : ''} class="flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-5 text-sm font-medium text-background-50 transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-primary-300">
+إرسال
+
+
+
+; } else if (state.activeTab === 'admin') { const d = state.draftSettings; const s = state.settings; const hasBusinessChanges = ['storeName', 'workHours', 'description', 'welcome', 'shippingPolicy', 'returnPolicy'].some(k => d[k] !== s[k]); const styles = [ { value: 'friendly', label: 'ودّي ومختصر' }, { value: 'formal', label: 'رسمي ومهني' }, { value: 'playful', label: 'مرح وودّي' } ]; tabContent = 
+
+
+
+
+سلوك البوت
+
+
+
+الرد التلقائي
+يجيب على الأسئلة المتكررة فورًا
+التحويل لموظف بشري
+عندما لا يستطيع البوت الإجابة
+أسلوب الرد
+${styles.map(st => <button type="button" data-style="${st.value}" class="style-btn cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] transition-colors ${d.replyStyle === st.value ? 'bg-primary-600 font-medium text-background-50' : 'border border-background-300 bg-background-100 text-foreground-600 hover:border-primary-300 hover:text-primary-700'}">${st.label}</button>).join('')}
+
+
+
+
+ حفظ الإعدادات
+
+
+معلومات النشاط
+
+تظهر في ردود البوت
+
+
+اسم المتجر
+ساعات العمل
+وصف النشاط
+${escapeHtml(d.description)}
+
+رسالة الترحيب
+
+السياسات والردود المعتمدة
+
+
+سياسة الشحن
+${escapeHtml(d.shippingPolicy)}
+
+سياسة الاسترجاع
+${escapeHtml(d.returnPolicy)}
+
+
+${hasBusinessChanges
+? <p class="flex items-center gap-1.5 text-[11px] font-medium text-accent-800"><i class="ri-error-warning-line text-sm"></i> لديك تغييرات غير محفوظة على معلومات النشاط</p>
+: <p class="flex items-center gap-1.5 text-[11px] text-foreground-500"><i class="ri-checkbox-circle-line text-sm text-primary-600"></i> ${state.lastSavedTime ? كل التغييرات محفوظة — آخر حفظ ${state.lastSavedTime} : 'معلومات النشاط محدّثة ومحفوظة'}</p>}
+الحفظ يحدّث ردود البوت والسياسات المعتمدة فورًا
+<button type="button" id="btn-reset-business" ${!hasBusinessChanges ? 'disabled' : ''} class="flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-3.5 text-xs font-medium text-foreground-600 transition-colors hover:border-foreground-300 hover:text-foreground-900 disabled:cursor-not-allowed disabled:opacity-40">
+ تراجع
+
+<button type="button" id="btn-save-business" ${!hasBusinessChanges ? 'disabled' : ''} class="flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-primary-600 px-4 text-xs font-medium text-background-50 transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-background-300 disabled:text-foreground-500">
+ حفظ معلومات النشاط
+
+
+
+
+`;
+} else if (state.activeTab === 'tickets') {
+const filters = [
+{ key: 'all', label: 'الكل' },
+{ key: 'open', label: 'مفتوحة' },
+{ key: 'progress', label: 'قيد المعالجة' },
+{ key: 'pending', label: 'معلقة' },
+{ key: 'closed', label: 'مغلقة' }
+];
+const filtered = state.ticketFilter === 'all' ? state.tickets : state.tickets.filter(t => t.status === state.ticketFilter);
+const activeTicket = state.tickets.find(t => t.id === state.selectedTicketId) || state.tickets[0];
+const stMeta = STATUS_META[activeTicket.status];
+tabContent = `
+
+عرض \({filtered.length} من \){state.tickets.length} تذكرة
+${filters.map(f => <button type="button" data-tfilter="${f.key}" class="tfilter-btn cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] transition-colors ${state.ticketFilter === f.key ? 'bg-primary-600 font-medium text-background-50' : 'border border-background-300 bg-background-100 text-foreground-600 hover:border-primary-300 hover:text-primary-700'}">${f.label}</button>).join('')}
+
+${filtered.length === 0 ? <div class="rounded-lg border border-dashed border-background-300 px-4 py-10 text-center text-xs text-foreground-400">لا توجد تذاكر بهذه الحالة</div> : filtered.map(tk => {
+const m = STATUS_META[tk.status];
+const isSelected = tk.id === activeTicket.id;
+return `
+
+
+
+${m.label}
+
+${tk.id}
+${escapeHtml(tk.title)}
+الأولوية: ${PRIORITY_LABELS[tk.priority]}
+`;
+}).join('')}
+${stMeta.label}
+
+${activeTicket.id}
+
+${escapeHtml(activeTicket.title)}
+
+العميل
+${escapeHtml(activeTicket.customer)}
+القناة
+${escapeHtml(activeTicket.channel)}
+آخر تحديث
+${escapeHtml(activeTicket.updated)}
+الأولوية
+${PRIORITY_LABELS[activeTicket.priority]}
+ملخص المحادثة
+${escapeHtml(activeTicket.summary)}
+${activeTicket.replies.length > 0 ? <div class="mt-3 space-y-2"> ${activeTicket.replies.map(r =>
+
+${escapeHtml(r)}
+).join('')} </div> : ''}
+
+رد سريع على العميل
+0/500
+
+
+
+<button type="button" id="btn-ticket-reply" class="flex h-10 flex-1 cursor-pointer
+items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 text-sm font-medium text-background-50 transition-colors hover:bg-primary-700">
+ إرسال الرد
+
+
+ فتح المحادثة
+
+<button type="button" id="btn-close-ticket" ${activeTicket.status === 'closed' ? 'disabled' : ''} class="flex h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-4 text-sm text-foreground-700 transition-colors hover:border-foreground-300 hover:text-foreground-900 disabled:cursor-not-allowed disabled:opacity-50">
+ إغلاق
+
+
+
+
+
+`;
+}
+const allTabs = [
+{ key: 'chat', label: 'الشات', icon: 'ri-chat-3-line' },
+{ key: 'admin', label: 'الإدارة', icon: 'ri-settings-3-line' },
+{ key: 'tickets', label: 'التذاكر', icon: 'ri-ticket-2-line' }
+].filter(t => currentRole.tabs.includes(t.key));
+document.getElementById('app').innerHTML = `
+
+
+منصة الدعم الذكي
+لوحة تجريبية لنظام خدمة العملاء
+النظام يعمل
+
+
+
+
+
+
+
+
+
+نظام خدمة العملاء الذكي
+بوت يرد فورًا + تحويل لموظف + إدارة كاملة
+الدور: {currentRole.label}
+
+
+
+
+
+${ROLES.map(r => <option value="${r.value}" ${state.role === r.value ? 'selected' : ''}>معاينة: ${r.label}</option>).join('')}
+
+
+
+يصل إلى: ${currentRole.access}
+
+
+
+${allTabs.map(t => {
+const isActive = state.activeTab === t.key;
+return <button type="button" data-tab="${t.key}" class="tab-btn relative flex cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-2 text-sm transition-colors ${isActive ? 'font-semibold text-primary-700' : 'text-foreground-500 hover:text-foreground-800'}"> <i class="${t.icon} text-base"></i> <span>${t.label}</span> ${t.key === 'tickets' ?${openTicketsCount} : ''} <span class="absolute inset-x-2 bottom-0 h-0.5 rounded-full transition-colors ${isActive ? 'bg-primary-600' : 'bg-transparent'}"></span> </button>;
+}).join('')}
+
+
+الأقسام المتاحة لهذا الدور: ${allTabs.length}
+
+${tabContent}
+
+${state.toast ?  <div class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"> <div class="animate-toast-in pointer-events-auto flex items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm shadow-sm \${state.toast.tone === 'error' ? 'border-accent-300 bg-accent-50 text-accent-900' : 'border-primary-200 bg-background-50 text-foreground-800'}"> <span class="flex h-6 w-6 items-center justify-center rounded-full \${state.toast.tone === 'error' ? 'bg-accent-100 text-accent-700' : 'bg-primary-100 text-primary-700'}"> <i class="text-sm \${state.toast.tone === 'error' ? 'ri-error-warning-line' : 'ri-check-line'}"></i> </span> <span>\${escapeHtml(state.toast.msg)}</span> </div> </div> : ''}
+`;
+bindEvents();
+const scrollBox = document.getElementById('chat-scroll');
+if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+}
+function bindEvents() {
+const roleSel = document.getElementById('role-select');
+if (roleSel) roleSel.onchange = e => { state.role = e.target.value; render(); };
+document.querySelectorAll('.tab-btn').forEach(btn => {
+btn.onclick = () => { state.activeTab = btn.dataset.tab; render(); };
+});
+const chatInput = document.getElementById('chat-input');
+const sendBtn = document.getElementById('btn-send-chat');
+if (chatInput) {
+chatInput.oninput = e => {
+state.chatInput = e.target.value;
+if (sendBtn) sendBtn.disabled = state.isTyping || !state.chatInput.trim();
+};
+chatInput.onkeydown = e => {
+if (e.key === 'Enter') { e.preventDefault(); handleSendMessage(); }
+};
+}
+if (sendBtn) sendBtn.onclick = () => handleSendMessage();
+document.querySelectorAll('.faq-btn').forEach(btn => {
+btn.onclick = () => handleSendMessage(btn.dataset.faq);
+});
+const newChatBtn = document.getElementById('btn-new-chat');
+if (newChatBtn) {
+newChatBtn.onclick = () => {
+const id = c-${Date.now()};
+state.conversations.unshift({
+id,
+name: 'محادثة جديدة',
+messages: [{ id: ${id}-m1, role: 'bot', text: state.settings.welcome || WELCOME_BOT_MSG, time: getTimeNow(), suggestions: QUICK_FAQS }]
+});
+state.activeConvId = id;
+render();
+};
+}
+document.querySelectorAll('.toggle-btn').forEach(btn => {
+btn.onclick = () => {
+const key = btn.dataset.toggle;
+state.draftSettings[key] = !state.draftSettings[key];
+render();
+};
+});
+document.querySelectorAll('.style-btn').forEach(btn => {
+btn.onclick = () => { state.draftSettings.replyStyle = btn.dataset.style; render(); };
+});
+document.querySelectorAll('.admin-input').forEach(inp => {
+inp.oninput = e => { state.draftSettings[inp.dataset.field] = e.target.value; };
+inp.onblur = () => render();
+});
+const saveBotBtn = document.getElementById('btn-save-bot');
+if (saveBotBtn) {
+saveBotBtn.onclick = () => {
+state.settings.autoReply = state.draftSettings.autoReply;
+state.settings.handoff = state.draftSettings.handoff;
+state.settings.replyStyle = state.draftSettings.replyStyle;
+showToast('تم حفظ إعدادات سلوك البوت بنجاح');
+};
+}
+const saveBusBtn = document.getElementById('btn-save-business');
+if (saveBusBtn) {
+saveBusBtn.onclick = () => {
+state.settings = { ...state.draftSettings };
+state.lastSavedTime = getTimeNow();
+showToast('تم حفظ معلومات النشاط والسياسات المعتمدة');
+};
+}
+const resetBusBtn = document.getElementById('btn-reset-business');
+if (resetBusBtn) {
+resetBusBtn.onclick = () => { state.draftSettings = { ...state.settings }; render(); };
+}
+document.querySelectorAll('.tfilter-btn').forEach(btn => {
+btn.onclick = () => { state.ticketFilter = btn.dataset.tfilter; render(); };
+});
+document.querySelectorAll('.ticket-item').forEach(btn => {
+btn.onclick = () => { state.selectedTicketId = btn.dataset.tid; render(); };
+});
+const replyBox = document.getElementById('ticket-reply');
+const replyCounter = document.getElementById('reply-counter');
+if (replyBox && replyCounter) {
+replyBox.oninput = e => { replyCounter.textContent = ${e.target.value.length}/500; };
+}
+const ticketReplyBtn = document.getElementById('btn-ticket-reply');
+if (ticketReplyBtn && replyBox) {
+ticketReplyBtn.onclick = () => {
+const val = replyBox.value.trim();
+if (!val) return;
+const tk = state.tickets.find(t => t.id === state.selectedTicketId);
+if (tk) {
+tk.replies.push(val);
+if (tk.status === 'open') tk.status = 'progress';
+tk.updated = 'الآن';
+const conv = state.conversations.find(c => c.name === tk.customer);
+if (conv) {
+conv.messages.push({ id: ag-${Date.now()}, role: 'agent', text: val, time: getTimeNow() });
+}
+showToast('تم إرسال الرد للعميل وتحديث التذكرة');
+}
+};
+}
+const closeTicketBtn = document.getElementById('btn-close-ticket');
+if (closeTicketBtn) {
+closeTicketBtn.onclick = () => {
+const tk = state.tickets.find(t => t.id === state.selectedTicketId);
+if (tk && tk.status !== 'closed') {
+tk.status = 'closed';
+tk.updated = 'الآن';
+showToast(تم إغلاق التذكرة ${tk.id});
+}
+};
+}
+const openConvBtn = document.getElementById('btn-open-conv');
+if (openConvBtn) {
+openConvBtn.onclick = () => {
+const cust = openConvBtn.dataset.customer;
+const conv = state.conversations.find(c => c.name === cust) || state.conversations[0];
+state.activeConvId = conv.id;
+state.activeTab = 'chat';
+render();
+};
+}
+}
+render();
